@@ -2,13 +2,13 @@
 // Copyright (c) The Social Proof Foundation, LLC.
 // SPDX-License-Identifier: Apache-2.0
 
-use crate::tx_signer::{SidecarTxSigner, TestTxSigner, TxSigner};
+use crate::tx_signer::{LocalTxSigner, SidecarTxSigner, TxSigner};
 use serde::{Deserialize, Serialize};
 use serde_with::serde_as;
 use std::net::Ipv4Addr;
 use std::sync::Arc;
 use myso_config::Config;
-use myso_types::crypto::{get_account_key_pair, MySoKeyPair};
+use myso_types::crypto::{MySoKeyPair, SignatureScheme};
 use myso_types::gas_coin::MIST_PER_MYSO;
 
 pub const DEFAULT_RPC_PORT: u16 = 9527;
@@ -81,15 +81,19 @@ impl Default for GasPoolStorageConfig {
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum TxSignerConfig {
+    /// The sponsor key in memory: base64 `flag || seed`, as in a `myso keytool` `.key` file or
+    /// `myso.keystore`. Must be ML-DSA-65.
     Local { keypair: MySoKeyPair },
+    /// A KMS sidecar. Its key must also be ML-DSA-65 once the network requires post-quantum
+    /// authorization.
+
     Sidecar { sidecar_url: String },
 }
 
 impl Default for TxSignerConfig {
     fn default() -> Self {
-        let (_, keypair) = get_account_key_pair();
         Self::Local {
-            keypair: keypair.into(),
+            keypair: new_sponsor_keypair(),
         }
     }
 }
@@ -97,10 +101,20 @@ impl Default for TxSignerConfig {
 impl TxSignerConfig {
     pub async fn new_signer(self) -> Arc<dyn TxSigner> {
         match self {
-            TxSignerConfig::Local { keypair } => TestTxSigner::new(keypair),
+            TxSignerConfig::Local { keypair } => {
+                LocalTxSigner::new(keypair).unwrap_or_else(|err| panic!("{err}"))
+            }
             TxSignerConfig::Sidecar { sidecar_url } => SidecarTxSigner::new(sidecar_url).await,
         }
     }
+}
+
+/// A new random ML-DSA-65 sponsor key.
+pub fn new_sponsor_keypair() -> MySoKeyPair {
+    let mut bytes = [0u8; 33];
+    bytes[0] = SignatureScheme::MLDSA65.flag();
+    rand::RngCore::fill_bytes(&mut rand::thread_rng(), &mut bytes[1..]);
+    MySoKeyPair::from_bytes(&bytes).expect("a 32-byte seed is a valid ML-DSA-65 key")
 }
 
 #[serde_as]

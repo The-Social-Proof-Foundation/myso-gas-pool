@@ -9,13 +9,13 @@ use crate::metrics::{GasPoolCoreMetrics, GasPoolRpcMetrics};
 use crate::rpc::GasPoolServer;
 use crate::storage::connect_storage_for_testing;
 use crate::myso_client::MySoClient;
-use crate::tx_signer::{TestTxSigner, TxSigner};
+use crate::config::new_sponsor_keypair;
+use crate::tx_signer::{LocalTxSigner, TxSigner};
 use crate::AUTH_ENV_NAME;
 use std::sync::Arc;
 use myso_config::local_ip_utils::{get_available_port, localhost_for_testing};
 use myso_swarm_config::genesis_config::AccountConfig;
-use myso_types::base_types::{ObjectRef, MySoAddress};
-use myso_types::crypto::get_account_key_pair;
+use myso_types::base_types::{FullObjectRef, ObjectRef, MySoAddress};
 use myso_types::gas_coin::MIST_PER_MYSO;
 use myso_types::signature::GenericSignature;
 use myso_types::transaction::{TransactionData, TransactionDataAPI};
@@ -23,7 +23,8 @@ use test_cluster::{TestCluster, TestClusterBuilder};
 use tracing::debug;
 
 pub async fn start_myso_cluster(init_gas_amounts: Vec<u64>) -> (TestCluster, Arc<dyn TxSigner>) {
-    let (sponsor, keypair) = get_account_key_pair();
+    let keypair = new_sponsor_keypair();
+    let sponsor: MySoAddress = (&keypair.public()).into();
     let cluster = TestClusterBuilder::new()
         .with_accounts(vec![
             AccountConfig {
@@ -38,7 +39,7 @@ pub async fn start_myso_cluster(init_gas_amounts: Vec<u64>) -> (TestCluster, Arc
         ])
         .build()
         .await;
-    (cluster, TestTxSigner::new(keypair.into()))
+    (cluster, LocalTxSigner::new(keypair).unwrap())
 }
 
 pub async fn start_gas_station(
@@ -109,13 +110,16 @@ pub async fn create_test_transaction(
     let mut tx_data = test_cluster
         .test_transaction_builder_with_gas_object(user, gas_coins[0])
         .await
-        .transfer(object, user)
+        .transfer(FullObjectRef::from_fastpath_ref(object), user)
         .build();
     // TODO: Add proper sponsored transaction support to test tx builder.
     tx_data.gas_data_mut().payment = gas_coins;
     tx_data.gas_data_mut().owner = sponsor;
+    // The test builder's default budget exceeds the 1 MYSO coin the tests reserve.
+    tx_data.gas_data_mut().budget = MIST_PER_MYSO / 10;
     let user_sig = test_cluster
         .sign_transaction(&tx_data)
+        .await
         .into_data()
         .tx_signatures_mut_for_testing()
         .pop()

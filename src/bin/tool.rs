@@ -7,9 +7,10 @@ use std::path::PathBuf;
 use myso_config::Config;
 use myso_gas_station::benchmarks::kms_stress::run_kms_stress_test;
 use myso_gas_station::benchmarks::BenchmarkMode;
-use myso_gas_station::config::{GasPoolStorageConfig, GasStationConfig, TxSignerConfig};
+use myso_gas_station::config::{
+    new_sponsor_keypair, GasPoolStorageConfig, GasStationConfig, TxSignerConfig,
+};
 use myso_gas_station::rpc::client::GasPoolRpcClient;
-use myso_types::crypto::get_account_key_pair;
 
 #[derive(Parser)]
 #[command(
@@ -114,7 +115,7 @@ impl ToolCommand {
                     }
                 } else {
                     TxSignerConfig::Local {
-                        keypair: get_account_key_pair().1.into(),
+                        keypair: new_sponsor_keypair(),
                     }
                 };
                 let config = GasStationConfig {

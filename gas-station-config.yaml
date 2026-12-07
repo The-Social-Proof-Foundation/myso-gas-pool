@@ -1,6 +1,7 @@
+# The sponsor key, an ML-DSA-65 key as base64 `flag || seed` (`myso keytool generate mldsa65`).
 signer-config:
-  sidecar:
-    sidecar_url: "${KMS_SIDECAR_URL}"
+  local:
+    keypair: "${SPONSOR_KEYPAIR}"
 rpc-host-ip: 0.0.0.0
 rpc-port: ${PORT}
 metrics-port: 9184

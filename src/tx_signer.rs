@@ -11,7 +11,7 @@ use shared_crypto::intent::{Intent, IntentMessage};
 use std::str::FromStr;
 use std::sync::Arc;
 use myso_types::base_types::MySoAddress;
-use myso_types::crypto::{Signature, MySoKeyPair};
+use myso_types::crypto::{Signature, SignatureScheme, MySoKeyPair};
 use myso_types::signature::GenericSignature;
 use myso_types::transaction::TransactionData;
 
@@ -132,18 +132,27 @@ impl TxSigner for SidecarTxSigner {
     }
 }
 
-pub struct TestTxSigner {
+/// Signs with a sponsor key held in memory. The key must be ML-DSA-65: once the network requires
+/// post-quantum authorization (`require_pq_authorization`), a classical sponsor signature makes
+/// every sponsored transaction fail.
+pub struct LocalTxSigner {
     keypair: MySoKeyPair,
 }
 
-impl TestTxSigner {
-    pub fn new(keypair: MySoKeyPair) -> Arc<Self> {
-        Arc::new(Self { keypair })
+impl LocalTxSigner {
+    pub fn new(keypair: MySoKeyPair) -> anyhow::Result<Arc<Self>> {
+        let scheme = keypair.public().scheme();
+        if scheme != SignatureScheme::MLDSA65 {
+            return Err(anyhow!(
+                "the sponsor key must be ML-DSA-65, got {scheme:?}; generate one with `myso keytool generate mldsa65`"
+            ));
+        }
+        Ok(Arc::new(Self { keypair }))
     }
 }
 
 #[async_trait::async_trait]
-impl TxSigner for TestTxSigner {
+impl TxSigner for LocalTxSigner {
     async fn sign_transaction(
         &self,
         tx_data: &TransactionData,

@@ -475,13 +475,13 @@ mod tests {
         let tx_data = cluster
             .test_transaction_builder_with_sender(new_addr)
             .await
-            .transfer_mys(
+            .transfer_myso(
                 Some(NEW_COIN_BALANCE_FACTOR_THRESHOLD * MIST_PER_MYSO),
                 sponsor,
             )
             .build();
         let response = cluster.sign_and_execute_transaction(&tx_data).await;
-        tracing::debug!("New transfer effects: {:?}", response.effects.unwrap());
+        tracing::debug!("New transfer effects: {:?}", response.effects);
 
         // Give it some time for the task to pick up the new coin and split it.
         tokio::time::sleep(std::time::Duration::from_secs(30)).await;

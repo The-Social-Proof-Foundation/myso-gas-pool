@@ -30,9 +30,8 @@ components:
 2. One or more gas pool servers. This is the binary built from this repository, and it is ok to deploy multiple
    instances of them, as long as they all connect to the same Redis server. Each of these servers provide RPC interfaces
    to serve requests.
-3. (Optional) KMS Sidecar. There should be a single KMS sidecar instance per gas pool service. The KMS defines the
-   sponsor address and can sign transactions securely. Optionally we can also store the private key in memory without
-   using a KMS sidecar.
+3. The sponsor key. The deployed service holds an ML-DSA-65 key in memory (see Transaction Signing). A KMS sidecar
+   is also supported, but only with an ML-DSA-65 key.
 
 ## Redis Storage
 
@@ -117,16 +116,20 @@ This allows us to run multiple gas servers for the same sponsor address.
 
 ### Transaction Signing
 
-The sponsor will need to sign transactions since it owns the gas coins. The gas pool supports two different signer
-implementations:
+The sponsor signs every sponsored transaction, so **its key must be ML-DSA-65**. When the network turns on
+post-quantum-only authorization (`require_pq_authorization`), a transaction is refused if any of its signers, the
+sponsor included, signs with a classical key. The server refuses to start with a classical local key.
 
-1. KMS Sidecar: This allows us to manage private keys in a secure key management service such as AWS KMS. You will need
-   to run a KMS sidecar that accepts signing requests through a JSON-RPC endpoint, that talks to AWS and signs
-   transactions. We provided a [sample implementation](sample_kms_sidecar/) of such sidecar in the repo.
-2. In-memory: This allows the gas pool server to load a [`MySoKeyPair`](https://github.com/MystenLabs/myso/blob/2873d7a2532343247d545d52bcd9d7ab138096bb/crates/myso-types/src/crypto.rs#L136) directly from file and use it to sign transactions. The config file expects a Base 64 encoded form of `MySoKeyPair`. You can obtain it using one the following ways:
-   - Using the `myso` binary to generate a new keypair by running `myso keytool generate ed25519`, and find the serialized keypair in the `<address>.key` file.
-   - If you have already imported your key to your local MySo client config, you can also find the keypair in `~/.myso/myso_config/myso.keystore`.
-   - More details of MySo key formats can be found in the [official document](https://docs.mysocial.network/references/cli/keytool).
+The gas pool supports two signer implementations:
+
+1. In-memory (used in deployment): the server loads a `MySoKeyPair` from the config and signs with it. The config
+   expects the base64 `flag || seed` form. To get one:
+   - Run `myso keytool generate mldsa65` and copy the contents of the `<address>.key` file it writes, or
+   - Use the entry for an ML-DSA-65 address in `~/.myso/myso_config/myso.keystore`.
+
+   The deployed config (`gas-station-config.yaml`) reads it from the `SPONSOR_KEYPAIR` environment variable. Store it
+   as a secret, never in the repository.
+2. KMS Sidecar: signs through an external key management service over HTTP. Only usable with an ML-DSA-65 KMS key.
 
 ## Binaries
 
@@ -150,8 +153,7 @@ The `tool` binary currently supports a few helper commands:
 
 Below describes the steps to deploy a gas pool service:
 
-1. Get a sponsor address keypair, either by generating it manually if you want to use in-memory signer, or get a KMS
-   instance from some cloud providers (or implement your own). Note that the **gas pool must use a dedicated address**,
+1. Generate an ML-DSA-65 sponsor keypair (`myso keytool generate mldsa65`). Note that the **gas pool must use a dedicated address**,
    and
    this address cannot be used for any other purpose. Otherwise transactions sent outside of the gas pool could mess up
    the gas coin setup.
@@ -184,7 +186,7 @@ coin-init-config:
 daily-gas-usage-cap: 1500000000000
 ```
 
-If you want to use in-memory signer, you can remove `--with-sidecar-signer` from the command.
+Without `--with-sidecar-signer`, the sample config uses the in-memory signer with a new ML-DSA-65 key.
 
 A description of these fields:
 

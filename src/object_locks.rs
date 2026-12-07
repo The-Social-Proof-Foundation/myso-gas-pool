@@ -265,7 +265,7 @@ mod tests {
     use myso_types::digests::ObjectDigest;
     use myso_types::programmable_transaction_builder::ProgrammableTransactionBuilder;
     use myso_types::transaction::TransactionKind;
-    use myso_types::transaction::{CallArg, ObjectArg};
+    use myso_types::transaction::{CallArg, ObjectArg, SharedObjectMutability};
 
     struct MockMySoClient {
         objects: Arc<Mutex<HashMap<ObjectID, (Owner, u64)>>>,
@@ -327,7 +327,7 @@ mod tests {
             ptb.input(CallArg::Object(ObjectArg::SharedObject {
                 id: obj,
                 initial_shared_version: SequenceNumber::new(),
-                mutable: true,
+                mutability: SharedObjectMutability::Mutable,
             }))
             .unwrap();
         }
