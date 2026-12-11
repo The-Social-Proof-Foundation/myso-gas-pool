@@ -18,7 +18,10 @@ repository = "https://github.com/the-social-proof-foundation/myso-core-gas-stati
 #typed-store = { path = "../myso-upstream/crates/typed-store" }
 #typed-store-derive = { path = "../myso-upstream/crates/typed-store-derive" }
 
-fastcrypto = { git = "https://github.com/MystenLabs/fastcrypto", branch = "main" }
+# Pin allocative to match myso-core's lockfile: 0.3.6+ is built on hashbrown 0.16, but
+# starlark_map (via move/myso crates) still uses hashbrown 0.14, so its Allocative derive breaks.
+allocative = "=0.3.4"
+fastcrypto = { git = "https://github.com/MystenLabs/fastcrypto", rev = "d79dac236671980f20308b621b15264a4fa2ec16" }
 mysten-metrics = { git = "https://github.com/the-social-proof-foundation/myso-core", branch = "main", package = "mysten-metrics" }
 myso-config = { git = "https://github.com/the-social-proof-foundation/myso-core", branch = "main", package = "myso-config" }
 myso-json-rpc-types = { git = "https://github.com/the-social-proof-foundation/myso-core", branch = "main", package = "myso-json-rpc-types" }
