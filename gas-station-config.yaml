@@ -1,7 +1,7 @@
-# The sponsor key, an ML-DSA-65 key as base64 `flag || seed` (`myso keytool generate mldsa65`).
+# The sponsor key lives in Google Cloud KMS (ML-DSA-65); the kms-sidecar signs with it.
 signer-config:
-  local:
-    keypair: "${SPONSOR_KEYPAIR}"
+  sidecar:
+    sidecar_url: "${KMS_SIDECAR_URL}"
 rpc-host-ip: 0.0.0.0
 rpc-port: ${PORT}
 metrics-port: 9184

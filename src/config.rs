@@ -84,9 +84,7 @@ pub enum TxSignerConfig {
     /// The sponsor key in memory: base64 `flag || seed`, as in a `myso keytool` `.key` file or
     /// `myso.keystore`. Must be ML-DSA-65.
     Local { keypair: MySoKeyPair },
-    /// A KMS sidecar. Its key must also be ML-DSA-65 once the network requires post-quantum
-    /// authorization.
-
+    /// The `kms-sidecar` service, signing with a Google Cloud KMS ML-DSA-65 key.
     Sidecar { sidecar_url: String },
 }
 

@@ -11,7 +11,7 @@ use shared_crypto::intent::{Intent, IntentMessage};
 use std::str::FromStr;
 use std::sync::Arc;
 use myso_types::base_types::MySoAddress;
-use myso_types::crypto::{Signature, SignatureScheme, MySoKeyPair};
+use myso_types::crypto::{MySoKeyPair, MySoSignature, PublicKey, Signature, SignatureScheme};
 use myso_types::signature::GenericSignature;
 use myso_types::transaction::TransactionData;
 
@@ -124,6 +124,23 @@ impl TxSigner for SidecarTxSigner {
 
         let sig = GenericSignature::from_str(&sig_bytes.signature)
             .map_err(|err| anyhow!(err.to_string()))?;
+        let GenericSignature::Signature(inner) = &sig else {
+            return Err(anyhow!("KMS sidecar returned a non-simple signature"));
+        };
+        if inner.scheme() != SignatureScheme::MLDSA65 {
+            return Err(anyhow!(
+                "KMS sidecar signed with {:?}; the sponsor key must be ML-DSA-65",
+                inner.scheme()
+            ));
+        }
+        let signer = PublicKey::try_from_bytes(inner.scheme(), inner.public_key_bytes())
+            .map_err(|err| anyhow!("KMS sidecar returned an invalid public key: {err}"))?;
+        if MySoAddress::from(&signer) != self.myso_address {
+            return Err(anyhow!(
+                "KMS sidecar signed with a key other than the sponsor {}",
+                self.myso_address
+            ));
+        }
         Ok(sig)
     }
 

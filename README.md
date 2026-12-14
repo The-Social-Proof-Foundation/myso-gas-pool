@@ -30,8 +30,8 @@ components:
 2. One or more gas pool servers. This is the binary built from this repository, and it is ok to deploy multiple
    instances of them, as long as they all connect to the same Redis server. Each of these servers provide RPC interfaces
    to serve requests.
-3. The sponsor key. The deployed service holds an ML-DSA-65 key in memory (see Transaction Signing). A KMS sidecar
-   is also supported, but only with an ML-DSA-65 key.
+3. The sponsor key, ML-DSA-65. The deployed service signs through the KMS sidecar (Google Cloud KMS); an in-memory
+   key is also supported (see Transaction Signing).
 
 ## Redis Storage
 
@@ -122,14 +122,28 @@ sponsor included, signs with a classical key. The server refuses to start with a
 
 The gas pool supports two signer implementations:
 
-1. In-memory (used in deployment): the server loads a `MySoKeyPair` from the config and signs with it. The config
+1. In-memory: the server loads a `MySoKeyPair` from the config and signs with it. The config
    expects the base64 `flag || seed` form. To get one:
    - Run `myso keytool generate mldsa65` and copy the contents of the `<address>.key` file it writes, or
    - Use the entry for an ML-DSA-65 address in `~/.myso/myso_config/myso.keystore`.
 
-   The deployed config (`gas-station-config.yaml`) reads it from the `SPONSOR_KEYPAIR` environment variable. Store it
-   as a secret, never in the repository.
-2. KMS Sidecar: signs through an external key management service over HTTP. Only usable with an ML-DSA-65 KMS key.
+   Store it as a secret, never in the repository.
+2. KMS Sidecar (`kms-sidecar/`, used in deployment): signs with a Google Cloud KMS ML-DSA-65 key over HTTP, so the private key never
+   leaves KMS. The gas station rejects any sidecar signature that is not ML-DSA-65 from the sponsor address. Setup:
+   ```
+   gcloud kms keyrings create myso-gas-pool-keyring --location us-central1
+   gcloud kms keys create myso-sponsor-key --keyring myso-gas-pool-keyring --location us-central1 \
+     --purpose asymmetric-signing --default-algorithm pq-sign-ml-dsa-65 --protection-level software
+   ```
+   Give the sidecar's service account `roles/cloudkms.signerVerifier` on the key, then set `GOOGLE_CLOUD_PROJECT_ID`,
+   `KMS_LOCATION`, `KMS_KEYRING`, `KMS_KEY_NAME` and `GOOGLE_APPLICATION_CREDENTIALS_JSON` (base64 service account
+   JSON) on the sidecar. The sidecar signs with key version 1. `GET /get-pubkey-address` returns the sponsor address
+   to fund. The deployed config (`gas-station-config.yaml`) reads the sidecar URL from `KMS_SIDECAR_URL`:
+   ```yaml
+   signer-config:
+     sidecar:
+       sidecar_url: "http://<sidecar host>:3000"
+   ```
 
 ## Binaries
 
