@@ -135,22 +135,22 @@ dependencies = [
 
 [[package]]
 name = "allocative"
-version = "0.3.7"
+version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6fffa22cfabc0cec55c8eef8e950504374bf61872681e8f82fc35227c426605f"
+checksum = "8fac2ce611db8b8cee9b2aa886ca03c924e9da5e5295d0dbd0526e5d0b0710f7"
 dependencies = [
  "allocative_derive",
  "bumpalo",
  "ctor",
- "hashbrown 0.16.1",
+ "hashbrown 0.14.5",
  "num-bigint 0.4.8",
 ]
 
 [[package]]
 name = "allocative_derive"
-version = "0.3.6"
+version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "614043c56c1173b800acb007b81fd0cbc0a0d7d717b71ba705fc2230d0760a23"
+checksum = "fe233a377643e0fc1a56421d7c90acdec45c291b30345eb9f08e8d0ddce5a4ab"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -187,7 +187,7 @@ dependencies = [
  "http 1.6.0",
  "matchit 0.5.0",
  "pin-project-lite",
- "pkcs8 0.10.2",
+ "pkcs8",
  "quinn",
  "quinn-proto",
  "rand 0.8.8",
@@ -342,6 +342,12 @@ dependencies = [
  "rustversion",
  "serde",
 ]
+
+[[package]]
+name = "archery"
+version = "1.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "33ca55ee147b1926dbea904f50fe4902494e97bc742205abbbf10c709e43815f"
 
 [[package]]
 name = "ark-bn254"
@@ -792,6 +798,28 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
+name = "aws-lc-rs"
+version = "1.20.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8"
+dependencies = [
+ "aws-lc-sys",
+ "zeroize",
+]
+
+[[package]]
+name = "aws-lc-sys"
+version = "0.48.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "82ec955e13eec806cd038e664fd67b891ed5df90d973b525ce6b61464f0e2563"
+dependencies = [
+ "cc",
+ "cmake",
+ "dunce",
+ "pkg-config",
+]
+
+[[package]]
 name = "axum"
 version = "0.7.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1113,7 +1141,7 @@ checksum = "230c5f1ca6a325a32553f8640d31ac9b49f2411e901e427570154868b46da4f7"
 [[package]]
 name = "bin-version"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "const-str 0.5.7",
  "git-version",
@@ -1226,15 +1254,6 @@ name = "bitflags"
 version = "2.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
-
-[[package]]
-name = "bitmaps"
-version = "2.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "031043d04099746d8db04daf1fa424b2bc8bd69d92b25962dcde24da39ab64a2"
-dependencies = [
- "typenum",
-]
 
 [[package]]
 name = "bitvec"
@@ -1752,6 +1771,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cmake"
+version = "0.1.58"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678"
+dependencies = [
+ "cc",
+]
+
+[[package]]
 name = "cmp_any"
 version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1846,9 +1874,9 @@ dependencies = [
 [[package]]
 name = "consensus-config"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "mysten-network",
  "rand 0.8.8",
  "serde",
@@ -1858,7 +1886,7 @@ dependencies = [
 [[package]]
 name = "consensus-core"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -1872,7 +1900,7 @@ dependencies = [
  "dashmap",
  "enum_dispatch",
  "eyre",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "futures",
  "http 1.6.0",
  "itertools 0.13.0",
@@ -1913,11 +1941,11 @@ dependencies = [
 [[package]]
 name = "consensus-types"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "base64 0.21.7",
  "consensus-config",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "serde",
 ]
 
@@ -2213,12 +2241,12 @@ dependencies = [
 
 [[package]]
 name = "ctor"
-version = "1.0.14"
+version = "0.1.26"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea691ed9f36489d087419b8b2ba3ef27d89621380b4178c73e2445a379e4e0f4"
+checksum = "6d2301688392eb071b0bf1a37be05c469d3cc4dbbd95df672fe28ab021e6a096"
 dependencies = [
- "link-section",
- "linktime-proc-macro",
+ "quote",
+ "syn 1.0.109",
 ]
 
 [[package]]
@@ -2399,8 +2427,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f1a467a65c5e759bce6e65eaf91cc29f466cdc57cb65777bd646872a8a1fd4de"
 dependencies = [
  "const-oid",
- "pem-rfc7468 0.6.0",
- "zeroize",
 ]
 
 [[package]]
@@ -2410,7 +2436,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7c1832837b905bbfb5101e07cc24c8deddf52f93225eee6ead5f4d63d53ddcb"
 dependencies = [
  "const-oid",
- "pem-rfc7468 0.7.0",
+ "pem-rfc7468",
  "zeroize",
 ]
 
@@ -2676,7 +2702,7 @@ dependencies = [
  "elliptic-curve 0.13.8",
  "rfc6979 0.4.0",
  "signature 2.2.0",
- "spki 0.7.3",
+ "spki",
 ]
 
 [[package]]
@@ -2685,7 +2711,7 @@ version = "2.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "115531babc129696a58c64a4fef0a8bf9e9698629fb97e9e40767d235cfbcd53"
 dependencies = [
- "pkcs8 0.10.2",
+ "pkcs8",
  "signature 2.2.0",
  "zeroize",
 ]
@@ -2756,8 +2782,8 @@ dependencies = [
  "ff 0.13.1",
  "generic-array",
  "group 0.13.0",
- "pem-rfc7468 0.7.0",
- "pkcs8 0.10.2",
+ "pem-rfc7468",
+ "pkcs8",
  "rand_core 0.6.4",
  "sec1 0.7.3",
  "subtle",
@@ -2802,7 +2828,7 @@ checksum = "c34f04666d835ff5d62e058c3995147c06f42fe86ff053337632bca83e42702d"
 [[package]]
 name = "enum-compat-util"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "serde_yaml",
 ]
@@ -2937,8 +2963,8 @@ dependencies = [
 
 [[package]]
 name = "fastcrypto"
-version = "0.1.9"
-source = "git+https://github.com/MystenLabs/fastcrypto?rev=d2e2d13be3e550745739144e2a090b9675e4ffcb#d2e2d13be3e550745739144e2a090b9675e4ffcb"
+version = "0.1.12"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
 dependencies = [
  "aes",
  "aes-gcm",
@@ -2958,6 +2984,7 @@ dependencies = [
  "bs58 0.4.0",
  "bulletproofs",
  "cbc",
+ "ciborium",
  "ctr",
  "curve25519-dalek",
  "derive_more 0.99.20",
@@ -2965,62 +2992,7 @@ dependencies = [
  "ecdsa 0.16.9",
  "ed25519-consensus",
  "elliptic-curve 0.13.8",
- "fastcrypto-derive 0.1.3",
- "generic-array",
- "hex",
- "hex-literal",
- "hkdf",
- "lazy_static",
- "merlin",
- "num-bigint 0.4.8",
- "once_cell",
- "p256",
- "rand 0.8.8",
- "readonly",
- "rfc6979 0.4.0",
- "rsa 0.8.2",
- "schemars 0.8.22",
- "secp256k1",
- "serde",
- "serde_json",
- "serde_with",
- "sha2 0.10.9",
- "sha3 0.10.9",
- "signature 2.2.0",
- "static_assertions",
- "thiserror 1.0.69",
- "tokio",
- "typenum",
- "zeroize",
-]
-
-[[package]]
-name = "fastcrypto"
-version = "0.1.12"
-source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
-dependencies = [
- "ark-ec",
- "ark-ff",
- "ark-secp256k1",
- "ark-secp256r1",
- "ark-serialize",
- "auto_ops",
- "base64ct",
- "bcs",
- "bech32",
- "bincode",
- "blake2",
- "blst",
- "bs58 0.4.0",
- "bulletproofs",
- "ciborium",
- "curve25519-dalek",
- "derive_more 0.99.20",
- "digest 0.10.7",
- "ecdsa 0.16.9",
- "ed25519-consensus",
- "elliptic-curve 0.13.8",
- "fastcrypto-derive 0.1.5",
+ "fastcrypto-derive",
  "generic-array",
  "hex",
  "hex-literal",
@@ -3035,7 +3007,7 @@ dependencies = [
  "rand 0.8.8",
  "readonly",
  "rfc6979 0.4.0",
- "rsa 0.9.10",
+ "rsa",
  "rustls-pki-types",
  "schemars 0.8.22",
  "secp256k1",
@@ -3055,15 +3027,6 @@ dependencies = [
 
 [[package]]
 name = "fastcrypto-derive"
-version = "0.1.3"
-source = "git+https://github.com/MystenLabs/fastcrypto?rev=d2e2d13be3e550745739144e2a090b9675e4ffcb#d2e2d13be3e550745739144e2a090b9675e4ffcb"
-dependencies = [
- "quote",
- "syn 1.0.109",
-]
-
-[[package]]
-name = "fastcrypto-derive"
 version = "0.1.5"
 source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
 dependencies = [
@@ -3072,18 +3035,36 @@ dependencies = [
 ]
 
 [[package]]
-name = "fastcrypto-tbls"
+name = "fastcrypto-pq"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/fastcrypto?rev=d2e2d13be3e550745739144e2a090b9675e4ffcb#d2e2d13be3e550745739144e2a090b9675e4ffcb"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
+dependencies = [
+ "bincode",
+ "digest 0.10.7",
+ "fastcrypto",
+ "fastcrypto-derive",
+ "mysten-mldsa-native-rs",
+ "once_cell",
+ "rand 0.8.8",
+ "serde",
+ "sha2 0.10.9",
+ "zeroize",
+]
+
+[[package]]
+name = "fastcrypto-threshold"
+version = "0.1.1"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
 dependencies = [
  "bcs",
  "digest 0.10.7",
- "fastcrypto 0.1.9",
+ "fastcrypto",
+ "fastcrypto-derive",
  "hex",
- "itertools 0.10.5",
+ "itertools 0.12.1",
  "rand 0.8.8",
+ "reed-solomon-erasure",
  "serde",
- "serde-big-array",
  "sha3 0.10.9",
  "tap",
  "tracing",
@@ -3093,11 +3074,11 @@ dependencies = [
 
 [[package]]
 name = "fastcrypto-vdf"
-version = "0.1.0"
-source = "git+https://github.com/MystenLabs/fastcrypto?rev=d2e2d13be3e550745739144e2a090b9675e4ffcb#d2e2d13be3e550745739144e2a090b9675e4ffcb"
+version = "0.1.1"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
 dependencies = [
  "bcs",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "lazy_static",
  "num-bigint 0.4.8",
  "num-integer",
@@ -3110,8 +3091,8 @@ dependencies = [
 
 [[package]]
 name = "fastcrypto-zkp"
-version = "0.1.3"
-source = "git+https://github.com/MystenLabs/fastcrypto?rev=d2e2d13be3e550745739144e2a090b9675e4ffcb#d2e2d13be3e550745739144e2a090b9675e4ffcb"
+version = "0.1.5"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
 dependencies = [
  "ark-bn254",
  "ark-ec",
@@ -3123,9 +3104,9 @@ dependencies = [
  "bcs",
  "byte-slice-cast",
  "derive_more 0.99.20",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "ff 0.13.1",
- "im",
+ "imbl",
  "itertools 0.12.1",
  "lazy_static",
  "neptune",
@@ -3136,6 +3117,7 @@ dependencies = [
  "schemars 0.8.22",
  "serde",
  "serde_json",
+ "tracing",
  "typenum",
 ]
 
@@ -3685,6 +3667,9 @@ name = "hashbrown"
 version = "0.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8a9ee70c43aaf417c914396645a0fa852624801b24ebb7ae78fe8272889ac888"
+dependencies = [
+ "ahash 0.7.9",
+]
 
 [[package]]
 name = "hashbrown"
@@ -3711,8 +3696,6 @@ version = "0.15.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
 dependencies = [
- "allocator-api2",
- "equivalent",
  "foldhash 0.1.5",
 ]
 
@@ -4174,18 +4157,25 @@ dependencies = [
 ]
 
 [[package]]
-name = "im"
-version = "15.1.0"
+name = "imbl"
+version = "7.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d0acd33ff0285af998aaf9b57342af478078f53492322fafc47450e09397e0e9"
+checksum = "46bad832b9b463ed9398b8506488cc2e3b897a9d44f13af115f382aac71f4fec"
 dependencies = [
- "bitmaps",
- "rand_core 0.6.4",
+ "archery",
+ "equivalent",
+ "imbl-sized-chunks",
+ "rand_core 0.9.5",
  "rand_xoshiro",
- "sized-chunks",
- "typenum",
  "version_check",
+ "wide",
 ]
+
+[[package]]
+name = "imbl-sized-chunks"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2a0813be332553f857953298749fa19549e8b61b80589757c29b4e2a804fa9c6"
 
 [[package]]
 name = "impl-codec"
@@ -4605,7 +4595,7 @@ dependencies = [
 [[package]]
 name = "jsonrpc"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "serde",
  "serde_json",
@@ -4970,12 +4960,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "link-section"
-version = "0.19.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4d9aae57673c1a235149777a74d152f3210ebd3e3b13346d2cdb6809e566bd3c"
-
-[[package]]
 name = "linked-hash-map"
 version = "0.5.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5000,12 +4984,6 @@ dependencies = [
  "quote",
  "syn 3.0.10",
 ]
-
-[[package]]
-name = "linktime-proc-macro"
-version = "0.2.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7e57c38c1e860fd37c604281cdfb1dd2216977fd76a50f85ba2f388ef3219616"
 
 [[package]]
 name = "linux-raw-sys"
@@ -5129,6 +5107,15 @@ dependencies = [
 
 [[package]]
 name = "lru"
+version = "0.7.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e999beba7b6e8345721bd280141ed958096a2e4abdf74f67ff4ce49b4b54e47a"
+dependencies = [
+ "hashbrown 0.12.3",
+]
+
+[[package]]
+name = "lru"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "718e8fae447df0c7e1ba7f5189829e63fd536945c8988d61444c19039f16b670"
@@ -5138,11 +5125,11 @@ dependencies = [
 
 [[package]]
 name = "lru"
-version = "0.12.5"
+version = "0.16.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "234cf4f4a04dc1f57e24b96cc0cd600cf2af460d4161ac5ecdd0af8e1f3b2a38"
+checksum = "7f66e8d5d03f609abc3a39e6f08e4164ebf1447a732906d39eb9b99b7919ef39"
 dependencies = [
- "hashbrown 0.15.5",
+ "hashbrown 0.16.1",
 ]
 
 [[package]]
@@ -5392,12 +5379,12 @@ dependencies = [
 [[package]]
 name = "move-abstract-interpreter"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 
 [[package]]
 name = "move-abstract-interpreter-v2"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "move-binary-format",
 ]
@@ -5405,12 +5392,12 @@ dependencies = [
 [[package]]
 name = "move-abstract-stack"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 
 [[package]]
 name = "move-binary-format"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "enum-compat-util",
@@ -5426,12 +5413,12 @@ dependencies = [
 [[package]]
 name = "move-borrow-graph"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 
 [[package]]
 name = "move-bytecode-source-map"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
@@ -5447,7 +5434,7 @@ dependencies = [
 [[package]]
 name = "move-bytecode-utils"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "indexmap 2.14.2",
@@ -5460,7 +5447,7 @@ dependencies = [
 [[package]]
 name = "move-bytecode-verifier"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "move-abstract-interpreter",
  "move-abstract-stack",
@@ -5477,7 +5464,7 @@ dependencies = [
 [[package]]
 name = "move-bytecode-verifier-meter"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "move-binary-format",
  "move-core-types",
@@ -5487,7 +5474,7 @@ dependencies = [
 [[package]]
 name = "move-bytecode-verifier-v0"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "move-abstract-interpreter-v2",
  "move-abstract-stack",
@@ -5502,7 +5489,7 @@ dependencies = [
 [[package]]
 name = "move-bytecode-verifier-v1"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "move-abstract-interpreter-v2",
  "move-abstract-stack",
@@ -5517,7 +5504,7 @@ dependencies = [
 [[package]]
 name = "move-bytecode-verifier-v2"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "move-abstract-interpreter-v2",
  "move-abstract-stack",
@@ -5532,7 +5519,7 @@ dependencies = [
 [[package]]
 name = "move-command-line-common"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
@@ -5553,7 +5540,7 @@ dependencies = [
 [[package]]
 name = "move-compiler"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
@@ -5588,7 +5575,7 @@ dependencies = [
 [[package]]
 name = "move-core-types"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
@@ -5612,7 +5599,7 @@ dependencies = [
 [[package]]
 name = "move-coverage"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
@@ -5637,7 +5624,7 @@ dependencies = [
 [[package]]
 name = "move-disassembler"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
@@ -5658,7 +5645,7 @@ dependencies = [
 [[package]]
 name = "move-docgen"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "clap",
@@ -5680,7 +5667,7 @@ dependencies = [
 [[package]]
 name = "move-ir-to-bytecode"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "codespan-reporting",
@@ -5698,7 +5685,7 @@ dependencies = [
 [[package]]
 name = "move-ir-to-bytecode-syntax"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "hex",
@@ -5711,7 +5698,7 @@ dependencies = [
 [[package]]
 name = "move-ir-types"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "hex",
  "move-command-line-common",
@@ -5723,7 +5710,7 @@ dependencies = [
 [[package]]
 name = "move-model-2"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
@@ -5747,7 +5734,7 @@ dependencies = [
 [[package]]
 name = "move-package-alt"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "append-only-vec",
@@ -5790,7 +5777,7 @@ dependencies = [
 [[package]]
 name = "move-package-alt-compilation"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "clap",
@@ -5818,7 +5805,7 @@ dependencies = [
 [[package]]
 name = "move-proc-macros"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "enum-compat-util",
  "quote",
@@ -5828,7 +5815,7 @@ dependencies = [
 [[package]]
 name = "move-regex-borrow-graph"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "insta",
  "itertools 0.10.5",
@@ -5842,7 +5829,7 @@ dependencies = [
 [[package]]
 name = "move-stdlib-natives"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "hex",
  "move-binary-format",
@@ -5857,7 +5844,7 @@ dependencies = [
 [[package]]
 name = "move-stdlib-natives-v0"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "hex",
  "move-binary-format",
@@ -5872,7 +5859,7 @@ dependencies = [
 [[package]]
 name = "move-stdlib-natives-v1"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "hex",
  "move-binary-format",
@@ -5887,7 +5874,7 @@ dependencies = [
 [[package]]
 name = "move-stdlib-natives-v2"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "hex",
  "move-binary-format",
@@ -5902,7 +5889,7 @@ dependencies = [
 [[package]]
 name = "move-symbol-pool"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "phf",
  "serde",
@@ -5911,7 +5898,7 @@ dependencies = [
 [[package]]
 name = "move-trace-format"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "move-binary-format",
  "move-core-types",
@@ -5923,7 +5910,7 @@ dependencies = [
 [[package]]
 name = "move-vm-config"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "move-binary-format",
 ]
@@ -5931,7 +5918,7 @@ dependencies = [
 [[package]]
 name = "move-vm-profiler"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "move-trace-format",
  "move-vm-config",
@@ -5943,7 +5930,7 @@ dependencies = [
 [[package]]
 name = "move-vm-runtime"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "better_any",
  "fail",
@@ -5961,7 +5948,7 @@ dependencies = [
 [[package]]
 name = "move-vm-runtime-v0"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "better_any",
  "fail",
@@ -5979,7 +5966,7 @@ dependencies = [
 [[package]]
 name = "move-vm-runtime-v1"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "better_any",
  "fail",
@@ -5997,7 +5984,7 @@ dependencies = [
 [[package]]
 name = "move-vm-runtime-v2"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "better_any",
  "fail",
@@ -6015,7 +6002,7 @@ dependencies = [
 [[package]]
 name = "move-vm-test-utils"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "move-binary-format",
@@ -6028,7 +6015,7 @@ dependencies = [
 [[package]]
 name = "move-vm-types"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "bcs",
  "move-binary-format",
@@ -6041,7 +6028,7 @@ dependencies = [
 [[package]]
 name = "move-vm-types-v0"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "bcs",
  "move-binary-format",
@@ -6053,7 +6040,7 @@ dependencies = [
 [[package]]
 name = "move-vm-types-v1"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "bcs",
  "move-binary-format",
@@ -6065,7 +6052,7 @@ dependencies = [
 [[package]]
 name = "move-vm-types-v2"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "bcs",
  "move-binary-format",
@@ -6187,7 +6174,7 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 [[package]]
 name = "myso-adapter-latest"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
@@ -6222,7 +6209,7 @@ dependencies = [
 [[package]]
 name = "myso-adapter-v0"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
@@ -6250,7 +6237,7 @@ dependencies = [
 [[package]]
 name = "myso-adapter-v1"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
@@ -6277,7 +6264,7 @@ dependencies = [
 [[package]]
 name = "myso-adapter-v2"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
@@ -6304,7 +6291,7 @@ dependencies = [
 [[package]]
 name = "myso-authority-aggregation"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "futures",
  "myso-types",
@@ -6316,7 +6303,7 @@ dependencies = [
 [[package]]
 name = "myso-config"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anemo",
  "anyhow",
@@ -6325,7 +6312,7 @@ dependencies = [
  "consensus-config",
  "csv",
  "dirs",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "move-vm-config",
  "myso-keys",
  "myso-protocol-config",
@@ -6349,7 +6336,7 @@ dependencies = [
 [[package]]
 name = "myso-core"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anemo",
  "antithesis_sdk",
@@ -6370,12 +6357,12 @@ dependencies = [
  "either",
  "enum_dispatch",
  "eyre",
- "fastcrypto 0.1.9",
- "fastcrypto-tbls",
+ "fastcrypto",
+ "fastcrypto-threshold",
  "fastcrypto-zkp",
  "futures",
  "governor",
- "im",
+ "imbl",
  "itertools 0.13.0",
  "lru 0.10.1",
  "mockall",
@@ -6442,7 +6429,7 @@ dependencies = [
 [[package]]
 name = "myso-crypto"
 version = "0.2.0"
-source = "git+https://github.com/the-social-proof-foundation/myso-rust-sdk.git#a9f2bad0c39739e79a153d10234da2a2a86a1300"
+source = "git+https://github.com/the-social-proof-foundation/myso-rust-sdk.git?rev=a9f2bad0c39739e79a153d10234da2a2a86a1300#a9f2bad0c39739e79a153d10234da2a2a86a1300"
 dependencies = [
  "ark-bn254",
  "ark-ff",
@@ -6455,6 +6442,7 @@ dependencies = [
  "itertools 0.14.0",
  "k256 0.13.4",
  "myso-sdk-types",
+ "mysten-mldsa-native-rs",
  "p256",
  "rand_core 0.6.4",
  "serde",
@@ -6467,7 +6455,7 @@ dependencies = [
 [[package]]
 name = "myso-data-ingestion-core"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -6499,7 +6487,7 @@ dependencies = [
 [[package]]
 name = "myso-display"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -6520,7 +6508,7 @@ dependencies = [
 [[package]]
 name = "myso-enum-compat-util"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "serde_yaml",
 ]
@@ -6528,7 +6516,7 @@ dependencies = [
 [[package]]
 name = "myso-execution"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "move-abstract-interpreter",
  "move-abstract-interpreter-v2",
@@ -6567,7 +6555,7 @@ dependencies = [
 [[package]]
 name = "myso-framework"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "bcs",
  "move-binary-format",
@@ -6581,7 +6569,7 @@ dependencies = [
 [[package]]
 name = "myso-framework-snapshot"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "base64 0.21.7",
@@ -6600,7 +6588,7 @@ dependencies = [
 [[package]]
 name = "myso-futures"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "futures",
@@ -6614,6 +6602,7 @@ dependencies = [
 name = "myso-gas-station"
 version = "0.0.1"
 dependencies = [
+ "allocative",
  "anyhow",
  "async-trait",
  "axum 0.7.9",
@@ -6623,7 +6612,7 @@ dependencies = [
  "clap",
  "const-str 0.5.7",
  "eyre",
- "fastcrypto 0.1.12",
+ "fastcrypto",
  "futures-util",
  "git-version",
  "http-body 1.1.0",
@@ -6659,12 +6648,12 @@ dependencies = [
 [[package]]
 name = "myso-genesis-builder"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
  "camino",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "move-binary-format",
  "move-core-types",
  "myso-config",
@@ -6687,7 +6676,7 @@ dependencies = [
 [[package]]
 name = "myso-http"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "bytes",
  "http 1.6.0",
@@ -6707,11 +6696,11 @@ dependencies = [
 [[package]]
 name = "myso-json"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "move-binary-format",
  "move-bytecode-utils",
  "move-core-types",
@@ -6724,7 +6713,7 @@ dependencies = [
 [[package]]
 name = "myso-json-rpc"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -6736,12 +6725,12 @@ dependencies = [
  "cached",
  "chrono",
  "eyre",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "fastcrypto-zkp",
  "futures",
  "http-body 0.4.6",
  "hyper 1.13.1",
- "im",
+ "imbl",
  "indexmap 2.14.2",
  "itertools 0.13.0",
  "jsonrpsee",
@@ -6781,10 +6770,10 @@ dependencies = [
 [[package]]
 name = "myso-json-rpc-api"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "jsonrpsee",
  "myso-json",
  "myso-json-rpc-types",
@@ -6801,13 +6790,13 @@ dependencies = [
 [[package]]
 name = "myso-json-rpc-types"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
  "colored",
  "enum_dispatch",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "itertools 0.13.0",
  "json_to_table",
  "move-binary-format",
@@ -6835,7 +6824,7 @@ dependencies = [
 [[package]]
 name = "myso-keys"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -6843,7 +6832,8 @@ dependencies = [
  "bcs",
  "bip32",
  "colored",
- "fastcrypto 0.1.9",
+ "fastcrypto",
+ "fastcrypto-pq",
  "jsonrpc",
  "mockall",
  "myso-types",
@@ -6861,7 +6851,7 @@ dependencies = [
 [[package]]
 name = "myso-macros"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "futures",
  "myso-proc-macros",
@@ -6872,10 +6862,10 @@ dependencies = [
 [[package]]
 name = "myso-metrics-push-client"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "myso-tls",
  "myso-types",
  "mysten-metrics",
@@ -6890,10 +6880,10 @@ dependencies = [
 [[package]]
 name = "myso-move-build"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "futures",
  "move-binary-format",
  "move-bytecode-utils",
@@ -6919,13 +6909,13 @@ dependencies = [
 [[package]]
 name = "myso-move-natives-latest"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "bcs",
  "better_any",
  "bulletproofs",
  "curve25519-dalek",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "fastcrypto-vdf",
  "fastcrypto-zkp",
  "indexmap 2.14.2",
@@ -6945,11 +6935,11 @@ dependencies = [
 [[package]]
 name = "myso-move-natives-v0"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "fastcrypto-zkp",
  "linked-hash-map",
  "move-binary-format",
@@ -6966,11 +6956,11 @@ dependencies = [
 [[package]]
 name = "myso-move-natives-v1"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "fastcrypto-zkp",
  "linked-hash-map",
  "move-binary-format",
@@ -6987,11 +6977,11 @@ dependencies = [
 [[package]]
 name = "myso-move-natives-v2"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "fastcrypto-zkp",
  "indexmap 2.14.2",
  "move-binary-format",
@@ -7008,7 +6998,7 @@ dependencies = [
 [[package]]
 name = "myso-network"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anemo",
  "anemo-build",
@@ -7019,8 +7009,8 @@ dependencies = [
  "bytes",
  "dashmap",
  "eyre",
- "fastcrypto 0.1.9",
- "fastcrypto-tbls",
+ "fastcrypto",
+ "fastcrypto-threshold",
  "futures",
  "governor",
  "http 1.6.0",
@@ -7056,7 +7046,7 @@ dependencies = [
 [[package]]
 name = "myso-node"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anemo",
  "anemo-tower",
@@ -7069,7 +7059,7 @@ dependencies = [
  "bin-version",
  "clap",
  "consensus-core",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "fastcrypto-zkp",
  "futures",
  "http 1.6.0",
@@ -7113,7 +7103,7 @@ dependencies = [
 [[package]]
 name = "myso-open-rpc"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "bcs",
  "schemars 0.8.22",
@@ -7125,7 +7115,7 @@ dependencies = [
 [[package]]
 name = "myso-open-rpc-macros"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "derive-syn-parse",
  "itertools 0.13.0",
@@ -7138,7 +7128,7 @@ dependencies = [
 [[package]]
 name = "myso-package-alt"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bin-version",
@@ -7163,7 +7153,7 @@ dependencies = [
 [[package]]
 name = "myso-package-management"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "move-core-types",
@@ -7180,7 +7170,7 @@ dependencies = [
 [[package]]
 name = "myso-package-resolver"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "async-trait",
  "bcs",
@@ -7198,7 +7188,7 @@ dependencies = [
 [[package]]
 name = "myso-proc-macros"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "msim-macros",
  "myso-enum-compat-util",
@@ -7210,10 +7200,10 @@ dependencies = [
 [[package]]
 name = "myso-protocol-config"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "clap",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "move-binary-format",
  "move-core-types",
  "move-vm-config",
@@ -7229,7 +7219,7 @@ dependencies = [
 [[package]]
 name = "myso-protocol-config-macros"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -7239,7 +7229,7 @@ dependencies = [
 [[package]]
 name = "myso-rpc"
 version = "0.2.2"
-source = "git+https://github.com/the-social-proof-foundation/myso-rust-sdk.git#a9f2bad0c39739e79a153d10234da2a2a86a1300"
+source = "git+https://github.com/the-social-proof-foundation/myso-rust-sdk.git?rev=a9f2bad0c39739e79a153d10234da2a2a86a1300#a9f2bad0c39739e79a153d10234da2a2a86a1300"
 dependencies = [
  "base64 0.22.1",
  "bcs",
@@ -7260,7 +7250,7 @@ dependencies = [
 [[package]]
 name = "myso-rpc-api"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -7269,7 +7259,7 @@ dependencies = [
  "base64 0.21.7",
  "bcs",
  "bytes",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "futures",
  "http 1.6.0",
  "itertools 0.13.0",
@@ -7314,7 +7304,7 @@ dependencies = [
 [[package]]
 name = "myso-sdk"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -7322,7 +7312,7 @@ dependencies = [
  "bcs",
  "clap",
  "colored",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "futures",
  "futures-core",
  "jsonrpsee",
@@ -7352,7 +7342,7 @@ dependencies = [
 [[package]]
 name = "myso-sdk-types"
 version = "0.2.2"
-source = "git+https://github.com/the-social-proof-foundation/myso-rust-sdk.git#a9f2bad0c39739e79a153d10234da2a2a86a1300"
+source = "git+https://github.com/the-social-proof-foundation/myso-rust-sdk.git?rev=a9f2bad0c39739e79a153d10234da2a2a86a1300#a9f2bad0c39739e79a153d10234da2a2a86a1300"
 dependencies = [
  "base64ct",
  "bcs",
@@ -7373,12 +7363,12 @@ dependencies = [
 [[package]]
 name = "myso-simulator"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anemo",
  "anemo-tower",
  "bcs",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "lru 0.10.1",
  "move-package-alt",
  "move-package-alt-compilation",
@@ -7398,13 +7388,13 @@ dependencies = [
 [[package]]
 name = "myso-snapshot"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
  "byteorder",
  "bytes",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "futures",
  "indicatif",
  "integer-encoding",
@@ -7427,7 +7417,7 @@ dependencies = [
 [[package]]
 name = "myso-storage"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -7439,7 +7429,7 @@ dependencies = [
  "chrono",
  "clap",
  "eyre",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "futures",
  "hyper 1.13.1",
  "hyper-rustls",
@@ -7477,7 +7467,7 @@ dependencies = [
 [[package]]
 name = "myso-swarm"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "futures",
@@ -7504,12 +7494,12 @@ dependencies = [
 [[package]]
 name = "myso-swarm-config"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anemo",
  "anyhow",
  "bcs",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "move-bytecode-utils",
  "myso-config",
  "myso-genesis-builder",
@@ -7531,7 +7521,7 @@ dependencies = [
 [[package]]
 name = "myso-telemetry"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "myso-core",
  "reqwest 0.12.28",
@@ -7542,7 +7532,7 @@ dependencies = [
 [[package]]
 name = "myso-test-transaction-builder"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "bcs",
  "move-core-types",
@@ -7557,15 +7547,15 @@ dependencies = [
 [[package]]
 name = "myso-tls"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "arc-swap",
  "axum 0.8.9",
  "axum-server",
  "ed25519",
- "fastcrypto 0.1.9",
- "pkcs8 0.10.2",
+ "fastcrypto",
+ "pkcs8",
  "rcgen",
  "reqwest 0.12.28",
  "rustls",
@@ -7579,7 +7569,7 @@ dependencies = [
 [[package]]
 name = "myso-transaction-builder"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -7596,7 +7586,7 @@ dependencies = [
 [[package]]
 name = "myso-transaction-checks"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "fastcrypto-zkp",
  "move-core-types",
@@ -7612,7 +7602,7 @@ dependencies = [
 [[package]]
 name = "myso-types"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anemo",
  "anyhow",
@@ -7635,10 +7625,11 @@ dependencies = [
  "derive_more 1.0.0",
  "enum_dispatch",
  "eyre",
- "fastcrypto 0.1.9",
- "fastcrypto-tbls",
+ "fastcrypto",
+ "fastcrypto-pq",
+ "fastcrypto-threshold",
  "fastcrypto-zkp",
- "im",
+ "imbl",
  "indexmap 2.14.2",
  "itertools 0.13.0",
  "lru 0.10.1",
@@ -7693,7 +7684,7 @@ dependencies = [
 [[package]]
 name = "myso-verifier-latest"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "move-abstract-stack",
  "move-binary-format",
@@ -7709,7 +7700,7 @@ dependencies = [
 [[package]]
 name = "myso-verifier-v0"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "move-abstract-stack",
  "move-binary-format",
@@ -7725,7 +7716,7 @@ dependencies = [
 [[package]]
 name = "myso-verifier-v1"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "move-abstract-stack",
  "move-binary-format",
@@ -7740,7 +7731,7 @@ dependencies = [
 [[package]]
 name = "myso-verifier-v2"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "move-abstract-stack",
  "move-binary-format",
@@ -7756,12 +7747,12 @@ dependencies = [
 [[package]]
 name = "mysten-common"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "antithesis_sdk",
  "anyhow",
  "either",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "futures",
  "myso-macros",
  "mysten-metrics",
@@ -7779,7 +7770,7 @@ dependencies = [
 [[package]]
 name = "mysten-metrics"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "async-trait",
  "axum 0.8.9",
@@ -7798,9 +7789,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mysten-mldsa-native-rs"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "517f745c19cba9e36fd2a98051ceecce73a0c4c1d16d4124b3813e23246f5323"
+dependencies = [
+ "cc",
+ "cpufeatures 0.2.17",
+ "zeroize",
+]
+
+[[package]]
 name = "mysten-network"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anemo",
  "anemo-tower",
@@ -7810,7 +7812,7 @@ dependencies = [
  "bytes",
  "dashmap",
  "eyre",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "futures",
  "http 1.6.0",
  "http-body 1.1.0",
@@ -7840,7 +7842,7 @@ dependencies = [
 [[package]]
 name = "mysten-service"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "axum 0.8.9",
@@ -8118,9 +8120,9 @@ dependencies = [
 
 [[package]]
 name = "num-modular"
-version = "0.5.1"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "64a5fe11d4135c3bcdf3a95b18b194afa9608a5f6ff034f5d857bc9a27fb0119"
+checksum = "17bb261bf36fa7d83f4c294f834e91256769097b3cb505d44831e0a179ac647f"
 dependencies = [
  "num-bigint 0.4.8",
  "num-integer",
@@ -8129,13 +8131,13 @@ dependencies = [
 
 [[package]]
 name = "num-prime"
-version = "0.4.4"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e238432a7881ec7164503ccc516c014bf009be7984cde1ba56837862543bdec3"
+checksum = "b285c575532a33ef6fdd3a57640d0b1c70e6ca48644d6df7bbd4b7a0cfbbb12d"
 dependencies = [
  "bitvec 1.1.1",
  "either",
- "lru 0.12.5",
+ "lru 0.16.4",
  "num-bigint 0.4.8",
  "num-integer",
  "num-modular",
@@ -8649,15 +8651,6 @@ dependencies = [
 
 [[package]]
 name = "pem-rfc7468"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "24d159833a9105500e0398934e205e0773f0b27529557134ecfc51c27646adac"
-dependencies = [
- "base64ct",
-]
-
-[[package]]
-name = "pem-rfc7468"
 version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "88b39c9bfcfc231068454382784bb460aae594343fb030d46e9f50a645418412"
@@ -8780,35 +8773,13 @@ dependencies = [
 
 [[package]]
 name = "pkcs1"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eff33bdbdfc54cc98a2eca766ebdec3e1b8fb7387523d5c9c9a2891da856f719"
-dependencies = [
- "der 0.6.1",
- "pkcs8 0.9.0",
- "spki 0.6.0",
- "zeroize",
-]
-
-[[package]]
-name = "pkcs1"
 version = "0.7.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c8ffb9f10fa047879315e6625af03c164b16962a5368d724ed16323b68ace47f"
 dependencies = [
  "der 0.7.10",
- "pkcs8 0.10.2",
- "spki 0.7.3",
-]
-
-[[package]]
-name = "pkcs8"
-version = "0.9.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9eca2c590a5f85da82668fa685c09ce2888b9430e83299debf1f34b65fd4a4ba"
-dependencies = [
- "der 0.6.1",
- "spki 0.6.0",
+ "pkcs8",
+ "spki",
 ]
 
 [[package]]
@@ -8818,7 +8789,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f950b2377845cebe5cf8b5165cb3cc1a5e0fa5cfa3e1f7f55707d8fd82e0a7b7"
 dependencies = [
  "der 0.7.10",
- "spki 0.7.3",
+ "spki",
 ]
 
 [[package]]
@@ -9065,7 +9036,7 @@ dependencies = [
 [[package]]
 name = "prometheus-closure-metric"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "prometheus",
@@ -9544,11 +9515,11 @@ dependencies = [
 
 [[package]]
 name = "rand_xoshiro"
-version = "0.6.0"
+version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6f97cdb2a36ed4183de61b2f824cc45c9f1037f28afe0a322e9fff4c108b5aaa"
+checksum = "f703f4665700daf5512dcca5f43afa6af89f09db47fb56be587f80636bda2d41"
 dependencies = [
- "rand_core 0.6.4",
+ "rand_core 0.9.5",
 ]
 
 [[package]]
@@ -9681,6 +9652,18 @@ dependencies = [
  "getrandom 0.2.17",
  "libredox",
  "thiserror 1.0.69",
+]
+
+[[package]]
+name = "reed-solomon-erasure"
+version = "6.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7263373d500d4d4f505d43a2a662d475a894aa94503a1ee28e9188b5f3960d4f"
+dependencies = [
+ "libm",
+ "lru 0.7.8",
+ "smallvec",
+ "spin",
 ]
 
 [[package]]
@@ -9910,27 +9893,6 @@ checksum = "afab94fb28594581f62d981211a9a4d53cc8130bbcbbb89a0440d9b8e81a7746"
 
 [[package]]
 name = "rsa"
-version = "0.8.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "55a77d189da1fee555ad95b7e50e7457d91c0e089ec68ca69ad2989413bbdab4"
-dependencies = [
- "byteorder",
- "digest 0.10.7",
- "num-bigint-dig",
- "num-integer",
- "num-iter",
- "num-traits",
- "pkcs1 0.4.1",
- "pkcs8 0.9.0",
- "rand_core 0.6.4",
- "sha2 0.10.9",
- "signature 2.2.0",
- "subtle",
- "zeroize",
-]
-
-[[package]]
-name = "rsa"
 version = "0.9.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b8573f03f5883dcaebdfcf4725caa1ecb9c15b2ef50c43a07b816e06799bb12d"
@@ -9940,12 +9902,12 @@ dependencies = [
  "num-bigint-dig",
  "num-integer",
  "num-traits",
- "pkcs1 0.7.5",
- "pkcs8 0.10.2",
+ "pkcs1",
+ "pkcs8",
  "rand_core 0.6.4",
  "sha2 0.10.9",
  "signature 2.2.0",
- "spki 0.7.3",
+ "spki",
  "subtle",
  "zeroize",
 ]
@@ -10015,6 +9977,7 @@ version = "0.23.48"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
 dependencies = [
+ "aws-lc-rs",
  "log",
  "once_cell",
  "ring",
@@ -10088,6 +10051,7 @@ version = "0.103.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
 dependencies = [
+ "aws-lc-rs",
  "ring",
  "rustls-pki-types",
  "untrusted",
@@ -10138,6 +10102,15 @@ name = "ryu"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
+
+[[package]]
+name = "safe_arch"
+version = "0.7.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "96b02de82ddbe1b636e6170c21be622223aea188ef2e139be0a5b219ec215323"
+dependencies = [
+ "bytemuck",
+]
 
 [[package]]
 name = "same-file"
@@ -10276,7 +10249,7 @@ dependencies = [
  "base16ct 0.2.0",
  "der 0.7.10",
  "generic-array",
- "pkcs8 0.10.2",
+ "pkcs8",
  "subtle",
  "zeroize",
 ]
@@ -10338,15 +10311,6 @@ checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
 dependencies = [
  "serde_core",
  "serde_derive",
-]
-
-[[package]]
-name = "serde-big-array"
-version = "0.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "11fc7cc2c76d73e0f27ee52abbd64eec84d46f370c88371120433196934e4b7f"
-dependencies = [
- "serde",
 ]
 
 [[package]]
@@ -10603,11 +10567,11 @@ dependencies = [
 [[package]]
 name = "shared-crypto"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "bcs",
  "eyre",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "serde",
  "serde_repr",
 ]
@@ -10715,16 +10679,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "33f4fe9184a62d842c9ef383018f3306d8ba224fd9d836f56d7288308847c256"
 
 [[package]]
-name = "sized-chunks"
-version = "0.6.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "16d69225bde7a69b235da73377861095455d298f2b970996eec25ddbb42b3d1e"
-dependencies = [
- "bitmaps",
- "typenum",
-]
-
-[[package]]
 name = "slab"
 version = "0.4.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10810,16 +10764,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9cf02766a1eb909bc7653557c66b384e44edc3ad979e6257c6173c65ea51bc7d"
 dependencies = [
  "lock_api",
-]
-
-[[package]]
-name = "spki"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67cf02bbac7a337dc36e4f5a693db6c21e7863f45070f7064577eb4367a3212b"
-dependencies = [
- "base64ct",
- "der 0.6.1",
 ]
 
 [[package]]
@@ -11176,7 +11120,7 @@ checksum = "55937e1799185b12863d447f42597ed69d9928686b8d88a1df17376a097d8369"
 [[package]]
 name = "telemetry-subscribers"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "atomic_float",
  "bytes",
@@ -11252,11 +11196,11 @@ checksum = "8f50febec83f5ee1df3015341d8bd429f2d1cc62bcba7ea2076759d315084683"
 [[package]]
 name = "test-cluster"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "bcs",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "fastcrypto-zkp",
  "futures",
  "jsonrpsee",
@@ -12098,7 +12042,7 @@ dependencies = [
 [[package]]
 name = "typed-store"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -12107,7 +12051,7 @@ dependencies = [
  "bincode",
  "collectable",
  "eyre",
- "fastcrypto 0.1.9",
+ "fastcrypto",
  "fdlimit",
  "hdrhistogram",
  "itertools 0.13.0",
@@ -12132,7 +12076,7 @@ dependencies = [
 [[package]]
 name = "typed-store-derive"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "itertools 0.13.0",
  "proc-macro2",
@@ -12143,7 +12087,7 @@ dependencies = [
 [[package]]
 name = "typed-store-error"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "serde",
  "thiserror 1.0.69",
@@ -12152,7 +12096,7 @@ dependencies = [
 [[package]]
 name = "typed-store-workspace-hack"
 version = "0.0.1"
-source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#237d26bd4c0b7fccd496ec4f83eb5187105166ad"
+source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#3515ef5879f2dad4e69059a1ecf8a538891b2eae"
 dependencies = [
  "cc",
  "lazy_static",
@@ -12574,6 +12518,16 @@ dependencies = [
  "libredox",
  "wasite",
  "web-sys",
+]
+
+[[package]]
+name = "wide"
+version = "0.7.33"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0ce5da8ecb62bcd8ec8b7ea19f69a51275e91299be594ea5cc6ef7819e16cd03"
+dependencies = [
+ "bytemuck",
+ "safe_arch",
 ]
 
 [[package]]
